@@ -1,0 +1,48 @@
+:root {
+  --radius-card: 28px; --radius-control: 12px; --radius-icon: 17px;
+  --mha-blur-primary: 22px; --mha-glass-opacity: 67%; --mha-tint-strength: 13%;
+  --mha-glass-tint: var(--tint); --mha-accent: var(--accent);
+  --mha-surface-primary: color-mix(in srgb, var(--paper), var(--mha-glass-tint) var(--mha-tint-strength));
+  --mha-surface-panel: color-mix(in srgb, var(--paper), var(--mha-glass-tint) 11%);
+  --mha-surface-control: color-mix(in srgb, var(--paper) 83%, var(--mha-glass-tint));
+  --mha-surface-hover: color-mix(in srgb, var(--mha-surface-control), var(--mha-accent) 10%);
+  --mha-border-primary: color-mix(in srgb, var(--edge) 75%, var(--mha-glass-tint));
+  --mha-border-muted: color-mix(in srgb, var(--ink) 15%, transparent);
+  --mha-selection: color-mix(in srgb, var(--mha-accent) 19%, var(--paper));
+  --mha-focus: var(--mha-accent);
+  --mha-shadow-primary: 0 12px 42px color-mix(in srgb, var(--shade) 12%, transparent);
+  --mha-shadow-panel: 0 22px 70px color-mix(in srgb, var(--shade) 24%, transparent);
+  --mha-hairline: inset 0 1px color-mix(in srgb, var(--shine) 45%, transparent);
+  --mha-scrim: color-mix(in srgb, var(--shade) 37%, transparent);
+  --mha-danger: #a32f45;
+}
+:root[data-resolved="dark"] { --mha-danger:#ffadb8 }
+.glass {
+  border:1px solid var(--mha-border-primary);
+  border-radius:var(--radius-card);
+  background:var(--mha-surface-primary);
+  box-shadow:var(--mha-shadow-primary),var(--mha-hairline);
+  color:var(--ink);
+}
+.floating { background:var(--mha-surface-panel); box-shadow:var(--mha-shadow-panel),var(--mha-hairline) }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background:color-mix(in srgb,var(--mha-surface-primary) var(--mha-glass-opacity),transparent);
+    -webkit-backdrop-filter:blur(var(--mha-blur-primary)) saturate(1.19);
+    backdrop-filter:blur(var(--mha-blur-primary)) saturate(1.19);
+  }
+  .floating {
+    background:color-mix(in srgb,var(--mha-surface-panel) 94%,transparent);
+    -webkit-backdrop-filter:blur(28px) saturate(1.15);
+    backdrop-filter:blur(28px) saturate(1.15);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass, .glass.floating {
+    background:var(--mha-surface-primary);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    border-color:var(--muted);
+  }
+}
+@media (forced-colors: active) { .glass,.glass.floating { background:Canvas; color:CanvasText; border-color:CanvasText; backdrop-filter:none } }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr-CA" data-theme="bleu" data-mode="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://api.open-meteo.com https://geocoding-api.open-meteo.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Votre page de démarrage personnelle. Favoris, météo, notes et tâches, à portée de clic.">
+  <title>MHA Start</title>
+  <script src="./src/design-boot.js"></script>
+  <link rel="stylesheet" href="./design/main.css">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <!-- @ICONS -->
+  <div class="wallpaper" aria-hidden="true">
+    <svg class="landscape" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x2=".1" y2="1"><stop class="sky-top"/><stop class="sky-bottom" offset="1"/></linearGradient>
+        <radialGradient id="light" cx=".68" cy=".38" r=".56"><stop class="light"/><stop class="light" stop-opacity="0" offset="1"/></radialGradient>
+        <linearGradient id="far" x2=".76" y2=".82"><stop class="ridge-a"/><stop class="ridge-b" offset="1"/></linearGradient>
+        <linearGradient id="middle" x2=".9" y2=".7"><stop class="ridge-c"/><stop class="ridge-a" offset="1"/></linearGradient>
+        <linearGradient id="near" x2=".95" y2=".36"><stop class="ridge-d"/><stop class="ridge-c" offset="1"/></linearGradient>
+        <linearGradient id="mist" x2="0" y2="1"><stop class="sky-bottom" stop-opacity="0"/><stop class="sky-bottom" stop-opacity=".66" offset=".57"/><stop class="sky-bottom" stop-opacity="0" offset="1"/></linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h1600v960H0z"/>
+      <path fill="url(#light)" d="M0 0h1600v960H0z"/>
+      <path fill="url(#far)" d="M0 575C176 585 270 479 396 499c119 19 198 128 324 118 162-13 285-149 448-163 145-12 278 103 432 75v431H0Z"/>
+      <path fill="url(#middle)" d="M0 669c200-26 331-65 449-47 146 22 218 157 397 154 176-2 345-182 506-168 95 8 151 47 248 46v306H0Z"/>
+      <path fill="url(#mist)" d="M0 546h1600v333H0z"/>
+      <path fill="url(#near)" d="M0 743c199-38 332 28 516 102 229 92 362 83 579-2 188-74 328-93 505-57v174H0Z"/>
+      <path class="fold" d="M0 852c240-13 360 91 543 108H0Zm1600-18c-171-35-262 42-355 70 113-25 268-41 355-1Z"/>
+    </svg>
+    <div id="wallpaper-image" class="wallpaper-image"></div>
+    <div class="wallpaper-veil"></div>
+  </div>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <button id="settings-toggle" class="glass icon-button settings-toggle" aria-label="Réglages" aria-controls="settings"></button>
+  <main id="main" class="workspace" tabindex="-1">
+    <header class="identity"><img src="./assets/mark.svg" alt="" width="39" height="39"><h1>MHA Start</h1></header>
+    <div id="edit-toolbar"></div>
+    <div id="sections"></div>
+  </main>
+  <dialog id="settings" class="glass floating settings" aria-labelledby="settings-title"></dialog>
+  <dialog id="modal" class="glass floating modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="glass floating toast" hidden><span role="status"></span><button hidden>Annuler</button></div>
+</body>
+</html>
