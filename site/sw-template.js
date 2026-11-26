@@ -8,6 +8,12 @@ const PREFIX = 'mha-start:' + ROOT.pathname + ':';
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(path=>new Request(entry(path),{cache:'reload'})))));
 });
+self.addEventListener('message',event=>{
+  if(event.data?.type==='mha-start:activate-update'&&event.source?.url===entry('mise-a-jour.html')) {
+    event.waitUntil(self.skipWaiting());
+  }
+});
+
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     for(const key of await caches.keys()) {

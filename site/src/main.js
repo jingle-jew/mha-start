@@ -203,7 +203,7 @@ async function launch() {
   monitor();
   if(getStorageError()) notice('Stockage local indisponible. Les changements ne peuvent pas être enregistrés.');
   if('serviceWorker' in navigator) {
-    navigator.serviceWorker.register(new URL('../sw.js',import.meta.url)).catch(error=>console.warn('Cache hors ligne indisponible',error.name));
+    navigator.serviceWorker.register(new URL('../sw.js',import.meta.url),{updateViaCache:'none'}).catch(error=>console.warn('Cache hors ligne indisponible',error.name));
   }
 }
 launch().catch(report);

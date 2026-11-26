@@ -206,6 +206,7 @@ function aboutPanel(body) {
   const details=node('div',{class:'about form-stack'},node('h3',{},'MHA Start'),
     small('Votre page de démarrage personnelle.'),small('Licence MIT. Icônes Lucide (ISC et MIT).'),
     small('Vos données restent dans le navigateur. GitHub Pages héberge les fichiers publics. Les widgets configurés contactent directement les fournisseurs indiqués.'));
+  details.append(node('a',{href:new URL('../../mise-a-jour.html',import.meta.url).href},'Mettre à jour MHA Start'));
   body.append(details);
   repoInfo().then(({version,repo})=>{
     details.prepend(small('Version '+version));

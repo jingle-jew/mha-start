@@ -29,6 +29,6 @@ Les sections gardent leur ordre dans toutes les largeurs. Au-delà de 920 px, el
 
 ## Hors ligne et versions
 
-Le service worker précache l’index, les styles, le manifeste, les icônes et tous les modules du build. Sa clé inclut sa portée et une empreinte des ressources. Une mise à jour attend la fermeture des onglets qui utilisent l’ancienne version. L’activation supprime les anciens caches applicatifs de sa portée et conserve IndexedDB. Les réponses GitHub et météo sont gérées dans le cache IndexedDB, dans une collection distincte des données personnelles. Après une perte de cache, rechargez MHA Start en ligne.
+Le service worker précache l’index, les styles, le manifeste, les icônes et tous les modules du build. Sa clé inclut sa portée et une empreinte des ressources. Une mise à jour attend la fermeture des onglets qui utilisent l’ancienne version. La page de mise à jour reste accessible depuis le serveur pour activer la nouvelle version à la demande. L’activation supprime les anciens caches applicatifs de sa portée et conserve IndexedDB. Les réponses GitHub et météo sont gérées dans le cache IndexedDB, dans une collection distincte des données personnelles. Après une perte de cache, rechargez MHA Start en ligne.
 
 [Ajouter un widget](docs/widgets.md) · [Sauvegarde et restauration](docs/backup.md)

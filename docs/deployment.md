@@ -6,6 +6,10 @@ Créez un dépôt public indépendant nommé `mha-start` avec une branche `main`
 
 Pour la première publication, la CLI GitHub identifie le propriétaire par `gh api user --jq .login`. Le dépôt et le site n’utilisent aucun compte prédéfini. Après avoir activé Pages en mode workflow, attendez que **Verify and deploy MHA Start** réussisse. L’URL de l’environnement doit correspondre à `https://<compte>.github.io/mha-start/`. Vérifiez ensuite l’index, le manifeste, la portée du Service Worker et les ressources depuis cette adresse publique. [Workflow GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
+## Mise à jour d’un onglet déjà ouvert
+
+Dans **Réglages → À propos**, choisissez **Mettre à jour MHA Start**. Pour un ancien onglet, ouvrez directement `mise-a-jour.html` sous la même adresse d’installation. Cette page est chargée depuis le serveur et active le nouveau cache de l’application avant de revenir à la grille. Les données enregistrées restent dans IndexedDB.
+
 ## Safari installé
 
 Testez la version installée sur le Mac avec l’URL d’aperçu ou de production. L’interface Général de Safari 27.3 sur macOS 27.3 contient le choix Page d’accueil pour les onglets et fenêtres. Playwright WebKit couvre le moteur et la logique, et Safari peut avoir des différences propres à son interface, son profil et ses règles de données de site.

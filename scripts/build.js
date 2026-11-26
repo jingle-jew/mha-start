@@ -22,6 +22,6 @@ for(const path of files) hash.update(path).update(await readFile(new URL(path,ta
 const template=await readFile(new URL('site/sw-template.js',base),'utf8');
 const digest=hash.update(template).digest('hex').slice(0,16);
 const sw=template.replace("/* @CACHE */ ''","'mha-start:' + new URL(self.registration.scope).pathname + ':"+digest+"'")
-  .replace('/* @FILES */ []',JSON.stringify(files));
+  .replace('/* @FILES */ []',JSON.stringify(files.filter(path=>!['mise-a-jour.html','mise-a-jour.js'].includes(path))));
 await writeFile(new URL('sw.js',target),sw);
 console.log('Version '+manifest.version+' · '+files.length+' ressources · '+digest);
